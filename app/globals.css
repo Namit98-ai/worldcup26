@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+:root {
+  --board-bg: #0b0f14;
+  --board-panel: #10161d;
+  --board-panel-raised: #161d26;
+  --board-border: #1e262f;
+  --board-amber: #ffb400;
+  --board-amber-dim: #7a5c14;
+  --board-teal: #2ac9b8;
+  --board-red: #e5484d;
+  --board-text: #e8ecef;
+  --board-muted: #6b7684;
+}
+
+@theme inline {
+  --color-background: var(--board-bg);
+  --color-foreground: var(--board-text);
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --font-sans: "Inter", -apple-system, "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--board-bg);
+  color: var(--board-text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flap-flip {
+    animation: flap-in 320ms ease-out;
+  }
+}
+
+@keyframes flap-in {
+  0% {
+    transform: rotateX(-90deg);
+    opacity: 0.3;
+  }
+  100% {
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+.board-divider {
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--board-border) 0,
+    var(--board-border) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  height: 1px;
+}
+
+::selection {
+  background: var(--board-amber);
+  color: #10161d;
+}
+
+:focus-visible {
+  outline: 2px solid var(--board-amber);
+  outline-offset: 2px;
+}
